@@ -1,0 +1,16 @@
+<routes>
+    <vType id="ambulanceType" vClass="emergency" accel="2.6" decel="4.5" sigma="0" length="5.0" maxSpeed="22.22" color="1,0,0"/>
+    <vType id="passengerType" vClass="passenger" accel="2.6" decel="4.5" sigma="0" length="5.0" maxSpeed="13.89"/>
+
+    <route id="ambulanceRoute" edges="west_to_junction junction_to_hospital"/>
+    <route id="westToNorthRoute" edges="west_to_junction junction_to_north"/>
+    <route id="northToHospitalRoute" edges="north_to_junction junction_to_hospital"/>
+    <route id="southToWestRoute" edges="south_to_junction junction_to_west"/>
+    <route id="hospitalToSouthRoute" edges="hospital_to_junction junction_to_south"/>
+
+    <vehicle id="ambulance" type="ambulanceType" route="ambulanceRoute" depart="0"/>
+    <vehicle id="car_west_1" type="passengerType" route="westToNorthRoute" depart="5"/>
+    <vehicle id="car_north_1" type="passengerType" route="northToHospitalRoute" depart="8"/>
+    <vehicle id="car_south_1" type="passengerType" route="southToWestRoute" depart="12"/>
+    <vehicle id="car_hospital_1" type="passengerType" route="hospitalToSouthRoute" depart="20"/>
+</routes>

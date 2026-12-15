@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-15T11:14:54.525338+05:30 by Eclipse SUMO netconvert 1.29.0
+<netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
+
+    <input>
+        <node-files value="C:\Users\naiti\AppData\Local\Temp\safesiren-net-e874fc5de5db4637b6775ed5dbef7667\nodes.nod.xml"/>
+        <edge-files value="C:\Users\naiti\AppData\Local\Temp\safesiren-net-e874fc5de5db4637b6775ed5dbef7667\edges.edg.xml"/>
+    </input>
+
+    <output>
+        <output-file value="C:\Users\naiti\AppData\Local\Temp\safesiren-net-e874fc5de5db4637b6775ed5dbef7667\network.net.xml"/>
+    </output>
+
+</netconvertConfiguration>
+-->
+
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="0.00,200.00" convBoundary="0.00,0.00,400.00,400.00" origBoundary="0.00,-200.00,400.00,200.00" projParameter="!"/>
+
+    <edge id=":hospital_0" function="internal">
+        <lane id=":hospital_0_0" index="0" speed="3.65" length="4.67" shape="400.00,198.40 401.20,199.20 401.60,200.00 401.20,200.80 400.00,201.60"/>
+    </edge>
+    <edge id=":junction_0" function="internal">
+        <lane id=":junction_0_0" index="0" speed="6.51" length="9.03" shape="198.40,207.20 198.05,204.75 197.00,203.00 195.25,201.95 192.80,201.60"/>
+    </edge>
+    <edge id=":junction_1" function="internal">
+        <lane id=":junction_1_0" index="0" speed="13.89" length="14.40" shape="198.40,207.20 198.40,192.80"/>
+    </edge>
+    <edge id=":junction_2" function="internal">
+        <lane id=":junction_2_0" index="0" speed="8.00" length="4.07" shape="198.40,207.20 198.95,203.35 199.04,203.20"/>
+    </edge>
+    <edge id=":junction_3" function="internal">
+        <lane id=":junction_3_0" index="0" speed="3.65" length="1.44" shape="198.40,207.20 199.20,206.00"/>
+    </edge>
+    <edge id=":junction_16" function="internal">
+        <lane id=":junction_16_0" index="0" speed="8.00" length="10.13" shape="199.04,203.20 200.60,200.60 203.35,198.95 207.20,198.40"/>
+    </edge>
+    <edge id=":junction_17" function="internal">
+        <lane id=":junction_17_0" index="0" speed="3.65" length="3.23" shape="199.20,206.00 200.00,205.60 200.80,206.00 201.60,207.20"/>
+    </edge>
+    <edge id=":junction_4" function="internal">
+        <lane id=":junction_4_0" index="0" speed="6.51" length="9.03" shape="207.20,201.60 204.75,201.95 203.00,203.00 201.95,204.75 201.60,207.20"/>
+    </edge>
+    <edge id=":junction_5" function="internal">
+        <lane id=":junction_5_0" index="0" speed="13.89" length="14.40" shape="207.20,201.60 192.80,201.60"/>
+    </edge>
+    <edge id=":junction_6" function="internal">
+        <lane id=":junction_6_0" index="0" speed="8.00" length="14.19" shape="207.20,201.60 203.35,201.05 200.60,199.40 198.95,196.65 198.40,192.80"/>
+    </edge>
+    <edge id=":junction_7" function="internal">
+        <lane id=":junction_7_0" index="0" speed="3.65" length="4.67" shape="207.20,201.60 206.00,200.80 205.60,200.00 206.00,199.20 207.20,198.40"/>
+    </edge>
+    <edge id=":junction_8" function="internal">
+        <lane id=":junction_8_0" index="0" speed="6.51" length="9.03" shape="201.60,192.80 201.95,195.25 203.00,197.00 204.75,198.05 207.20,198.40"/>
+    </edge>
+    <edge id=":junction_9" function="internal">
+        <lane id=":junction_9_0" index="0" speed="13.89" length="14.40" shape="201.60,192.80 201.60,207.20"/>
+    </edge>
+    <edge id=":junction_10" function="internal">
+        <lane id=":junction_10_0" index="0" speed="8.00" length="4.07" shape="201.60,192.80 201.05,196.65 200.96,196.80"/>
+    </edge>
+    <edge id=":junction_11" function="internal">
+        <lane id=":junction_11_0" index="0" speed="3.65" length="1.44" shape="201.60,192.80 200.80,194.00"/>
+    </edge>
+    <edge id=":junction_18" function="internal">
+        <lane id=":junction_18_0" index="0" speed="8.00" length="10.13" shape="200.96,196.80 199.40,199.40 196.65,201.05 192.80,201.60"/>
+    </edge>
+    <edge id=":junction_19" function="internal">
+        <lane id=":junction_19_0" index="0" speed="3.65" length="3.23" shape="200.80,194.00 200.00,194.40 199.20,194.00 198.40,192.80"/>
+    </edge>
+    <edge id=":junction_12" function="internal">
+        <lane id=":junction_12_0" index="0" speed="6.51" length="9.03" shape="192.80,198.40 195.25,198.05 197.00,197.00 198.05,195.25 198.40,192.80"/>
+    </edge>
+    <edge id=":junction_13" function="internal">
+        <lane id=":junction_13_0" index="0" speed="13.89" length="14.40" shape="192.80,198.40 207.20,198.40"/>
+    </edge>
+    <edge id=":junction_14" function="internal">
+        <lane id=":junction_14_0" index="0" speed="8.00" length="14.19" shape="192.80,198.40 196.65,198.95 199.40,200.60 201.05,203.35 201.60,207.20"/>
+    </edge>
+    <edge id=":junction_15" function="internal">
+        <lane id=":junction_15_0" index="0" speed="3.65" length="4.67" shape="192.80,198.40 194.00,199.20 194.40,200.00 194.00,200.80 192.80,201.60"/>
+    </edge>
+    <edge id=":north_0" function="internal">
+        <lane id=":north_0_0" index="0" speed="3.65" length="4.67" shape="201.60,400.00 200.80,401.20 200.00,401.60 199.20,401.20 198.40,400.00"/>
+    </edge>
+    <edge id=":south_0" function="internal">
+        <lane id=":south_0_0" index="0" speed="3.65" length="4.67" shape="198.40,0.00 199.20,-1.20 200.00,-1.60 200.80,-1.20 201.60,0.00"/>
+    </edge>
+    <edge id=":west_0" function="internal">
+        <lane id=":west_0_0" index="0" speed="3.65" length="4.67" shape="0.00,201.60 -1.20,200.80 -1.60,200.00 -1.20,199.20 0.00,198.40"/>
+    </edge>
+
+    <edge id="hospital_to_junction" from="hospital" to="junction" priority="1">
+        <lane id="hospital_to_junction_0" index="0" speed="13.89" length="192.80" shape="400.00,201.60 207.20,201.60"/>
+    </edge>
+    <edge id="junction_to_hospital" from="junction" to="hospital" priority="1">
+        <lane id="junction_to_hospital_0" index="0" speed="13.89" length="192.80" shape="207.20,198.40 400.00,198.40"/>
+    </edge>
+    <edge id="junction_to_north" from="junction" to="north" priority="1">
+        <lane id="junction_to_north_0" index="0" speed="13.89" length="192.80" shape="201.60,207.20 201.60,400.00"/>
+    </edge>
+    <edge id="junction_to_south" from="junction" to="south" priority="1">
+        <lane id="junction_to_south_0" index="0" speed="13.89" length="192.80" shape="198.40,192.80 198.40,0.00"/>
+    </edge>
+    <edge id="junction_to_west" from="junction" to="west" priority="1">
+        <lane id="junction_to_west_0" index="0" speed="13.89" length="192.80" shape="192.80,201.60 0.00,201.60"/>
+    </edge>
+    <edge id="north_to_junction" from="north" to="junction" priority="1">
+        <lane id="north_to_junction_0" index="0" speed="13.89" length="192.80" shape="198.40,400.00 198.40,207.20"/>
+    </edge>
+    <edge id="south_to_junction" from="south" to="junction" priority="1">
+        <lane id="south_to_junction_0" index="0" speed="13.89" length="192.80" shape="201.60,0.00 201.60,192.80"/>
+    </edge>
+    <edge id="west_to_junction" from="west" to="junction" priority="1">
+        <lane id="west_to_junction_0" index="0" speed="13.89" length="192.80" shape="0.00,198.40 192.80,198.40"/>
+    </edge>
+
+    <junction id="hospital" type="priority" x="400.00" y="200.00" incLanes="junction_to_hospital_0" intLanes=":hospital_0_0" shape="400.00,200.00 400.00,196.80 400.00,200.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="junction" type="priority" x="200.00" y="200.00" incLanes="north_to_junction_0 hospital_to_junction_0 south_to_junction_0 west_to_junction_0" intLanes=":junction_0_0 :junction_1_0 :junction_16_0 :junction_17_0 :junction_4_0 :junction_5_0 :junction_6_0 :junction_7_0 :junction_8_0 :junction_9_0 :junction_18_0 :junction_19_0 :junction_12_0 :junction_13_0 :junction_14_0 :junction_15_0" shape="196.80,207.20 203.20,207.20 203.64,204.98 204.20,204.20 204.98,203.64 205.98,203.31 207.20,203.20 207.20,196.80 204.98,196.36 204.20,195.80 203.64,195.02 203.31,194.02 203.20,192.80 196.80,192.80 196.36,195.02 195.80,195.80 195.02,196.36 194.02,196.69 192.80,196.80 192.80,203.20 195.02,203.64 195.80,204.20 196.36,204.98 196.69,205.98">
+        <request index="0"  response="0000000000000000" foes="1000010000100000" cont="0"/>
+        <request index="1"  response="0000000000000000" foes="0111110001100000" cont="0"/>
+        <request index="2"  response="0000011100000000" foes="0110011111100000" cont="1"/>
+        <request index="3"  response="0100001000010000" foes="0100001000010000" cont="1"/>
+        <request index="4"  response="0000001000000000" foes="0100001000001000" cont="0"/>
+        <request index="5"  response="0000011000000111" foes="1100011000000111" cont="0"/>
+        <request index="6"  response="0111011000000110" foes="0111111000000110" cont="0"/>
+        <request index="7"  response="0010000100000100" foes="0010000100000100" cont="0"/>
+        <request index="8"  response="0000000000000000" foes="0010000010000100" cont="0"/>
+        <request index="9"  response="0000000000000000" foes="0110000001111100" cont="0"/>
+        <request index="10" response="0000000000000011" foes="1110000001100111" cont="1"/>
+        <request index="11" response="0001000001000010" foes="0001000001000010" cont="1"/>
+        <request index="12" response="0000000000000010" foes="0000100001000010" cont="0"/>
+        <request index="13" response="0000011100000110" foes="0000011111000110" cont="0"/>
+        <request index="14" response="0000011000110110" foes="0000011001111110" cont="0"/>
+        <request index="15" response="0000010000100001" foes="0000010000100001" cont="0"/>
+    </junction>
+    <junction id="north" type="priority" x="200.00" y="400.00" incLanes="junction_to_north_0" intLanes=":north_0_0" shape="200.00,400.00 203.20,400.00 200.00,400.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="south" type="priority" x="200.00" y="0.00" incLanes="junction_to_south_0" intLanes=":south_0_0" shape="200.00,0.00 196.80,0.00 200.00,0.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="west" type="priority" x="0.00" y="200.00" incLanes="junction_to_west_0" intLanes=":west_0_0" shape="0.00,200.00 0.00,203.20 0.00,200.00">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+
+    <junction id=":junction_16_0" type="internal" x="199.04" y="203.20" incLanes=":junction_2_0 south_to_junction_0" intLanes=":junction_5_0 :junction_6_0 :junction_7_0 :junction_8_0 :junction_9_0 :junction_13_0 :junction_14_0"/>
+    <junction id=":junction_17_0" type="internal" x="199.20" y="206.00" incLanes=":junction_3_0 hospital_to_junction_0 south_to_junction_0 west_to_junction_0" intLanes=":junction_4_0 :junction_9_0 :junction_14_0"/>
+    <junction id=":junction_18_0" type="internal" x="200.96" y="196.80" incLanes=":junction_10_0 north_to_junction_0" intLanes=":junction_0_0 :junction_1_0 :junction_5_0 :junction_6_0 :junction_13_0 :junction_14_0 :junction_15_0"/>
+    <junction id=":junction_19_0" type="internal" x="200.80" y="194.00" incLanes=":junction_11_0 hospital_to_junction_0 north_to_junction_0 west_to_junction_0" intLanes=":junction_1_0 :junction_6_0 :junction_12_0"/>
+
+    <connection from="hospital_to_junction" to="junction_to_north" fromLane="0" toLane="0" via=":junction_4_0" dir="r" state="m"/>
+    <connection from="hospital_to_junction" to="junction_to_west" fromLane="0" toLane="0" via=":junction_5_0" dir="s" state="m"/>
+    <connection from="hospital_to_junction" to="junction_to_south" fromLane="0" toLane="0" via=":junction_6_0" dir="l" state="m"/>
+    <connection from="hospital_to_junction" to="junction_to_hospital" fromLane="0" toLane="0" via=":junction_7_0" dir="t" state="m"/>
+    <connection from="junction_to_hospital" to="hospital_to_junction" fromLane="0" toLane="0" via=":hospital_0_0" dir="t" state="M"/>
+    <connection from="junction_to_north" to="north_to_junction" fromLane="0" toLane="0" via=":north_0_0" dir="t" state="M"/>
+    <connection from="junction_to_south" to="south_to_junction" fromLane="0" toLane="0" via=":south_0_0" dir="t" state="M"/>
+    <connection from="junction_to_west" to="west_to_junction" fromLane="0" toLane="0" via=":west_0_0" dir="t" state="M"/>
+    <connection from="north_to_junction" to="junction_to_west" fromLane="0" toLane="0" via=":junction_0_0" dir="r" state="M"/>
+    <connection from="north_to_junction" to="junction_to_south" fromLane="0" toLane="0" via=":junction_1_0" dir="s" state="M"/>
+    <connection from="north_to_junction" to="junction_to_hospital" fromLane="0" toLane="0" via=":junction_2_0" dir="l" state="m"/>
+    <connection from="north_to_junction" to="junction_to_north" fromLane="0" toLane="0" via=":junction_3_0" dir="t" state="m"/>
+    <connection from="south_to_junction" to="junction_to_hospital" fromLane="0" toLane="0" via=":junction_8_0" dir="r" state="M"/>
+    <connection from="south_to_junction" to="junction_to_north" fromLane="0" toLane="0" via=":junction_9_0" dir="s" state="M"/>
+    <connection from="south_to_junction" to="junction_to_west" fromLane="0" toLane="0" via=":junction_10_0" dir="l" state="m"/>
+    <connection from="south_to_junction" to="junction_to_south" fromLane="0" toLane="0" via=":junction_11_0" dir="t" state="m"/>
+    <connection from="west_to_junction" to="junction_to_south" fromLane="0" toLane="0" via=":junction_12_0" dir="r" state="m"/>
+    <connection from="west_to_junction" to="junction_to_hospital" fromLane="0" toLane="0" via=":junction_13_0" dir="s" state="m"/>
+    <connection from="west_to_junction" to="junction_to_north" fromLane="0" toLane="0" via=":junction_14_0" dir="l" state="m"/>
+    <connection from="west_to_junction" to="junction_to_west" fromLane="0" toLane="0" via=":junction_15_0" dir="t" state="m"/>
+
+    <connection from=":hospital_0" to="hospital_to_junction" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":junction_0" to="junction_to_west" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":junction_1" to="junction_to_south" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":junction_2" to="junction_to_hospital" fromLane="0" toLane="0" via=":junction_16_0" dir="l" state="m"/>
+    <connection from=":junction_16" to="junction_to_hospital" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":junction_3" to="junction_to_north" fromLane="0" toLane="0" via=":junction_17_0" dir="t" state="m"/>
+    <connection from=":junction_17" to="junction_to_north" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":junction_4" to="junction_to_north" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":junction_5" to="junction_to_west" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":junction_6" to="junction_to_south" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":junction_7" to="junction_to_hospital" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":junction_8" to="junction_to_hospital" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":junction_9" to="junction_to_north" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":junction_10" to="junction_to_west" fromLane="0" toLane="0" via=":junction_18_0" dir="l" state="m"/>
+    <connection from=":junction_18" to="junction_to_west" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":junction_11" to="junction_to_south" fromLane="0" toLane="0" via=":junction_19_0" dir="t" state="m"/>
+    <connection from=":junction_19" to="junction_to_south" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":junction_12" to="junction_to_south" fromLane="0" toLane="0" dir="r" state="M"/>
+    <connection from=":junction_13" to="junction_to_hospital" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":junction_14" to="junction_to_north" fromLane="0" toLane="0" dir="l" state="M"/>
+    <connection from=":junction_15" to="junction_to_west" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":north_0" to="north_to_junction" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":south_0" to="south_to_junction" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":west_0" to="west_to_junction" fromLane="0" toLane="0" dir="t" state="M"/>
+
+</net>
