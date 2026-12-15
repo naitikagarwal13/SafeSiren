@@ -95,7 +95,9 @@ class SimulationManager:
     def step(self) -> dict[str, Any]:
         with self._lock:
             if self._completed_status is not None:
-                raise SimulationFinished("The simulation has finished")
+                raise SimulationFinished(
+                    "The simulation has finished"
+                )
 
             connection = self._require_connection()
 
@@ -106,7 +108,9 @@ class SimulationManager:
                 try:
                     self._close_connection()
                 except Exception:
-                    logger.exception("Failed to close SUMO after a step error")
+                    logger.exception(
+                        "Failed to close SUMO after a step error"
+                    )
 
                 raise SimulationError(
                     f"Could not advance SUMO: {error}"
@@ -130,7 +134,9 @@ class SimulationManager:
                 try:
                     self._close_connection()
                 except Exception:
-                    logger.exception("Failed to close SUMO after a status error")
+                    logger.exception(
+                        "Failed to close SUMO after a status error"
+                    )
 
                 raise SimulationError(
                     f"Could not read SUMO status: {error}"
@@ -142,7 +148,9 @@ class SimulationManager:
 
     def _require_connection(self) -> Any:
         if self._connection is None:
-            raise SimulationNotRunning("The simulation is not running")
+            raise SimulationNotRunning(
+                "The simulation is not running"
+            )
         return self._connection
 
     def _status(self) -> dict[str, Any]:
@@ -165,14 +173,41 @@ class SimulationManager:
                     "lane_position": connection.vehicle.getLanePosition(
                         vehicle_id
                     ),
-                    "route": list(connection.vehicle.getRoute(vehicle_id)),
+                    "route": list(
+                        connection.vehicle.getRoute(vehicle_id)
+                    ),
                 }
+            )
+
+        # Collect all road IDs used by the vehicles' planned routes.
+        route_edges = {
+            edge_id
+            for vehicle in vehicles
+            for edge_id in vehicle["route"]
+        }
+
+        # TraCI provides lane lengths. Use the longest lane length
+        # associated with each route edge as that road's length.
+        edge_lengths: dict[str, float] = {}
+
+        for lane_id in connection.lane.getIDList():
+            edge_id = connection.lane.getEdgeID(lane_id)
+
+            if edge_id not in route_edges:
+                continue
+
+            lane_length = connection.lane.getLength(lane_id)
+
+            edge_lengths[edge_id] = max(
+                edge_lengths.get(edge_id, 0.0),
+                lane_length,
             )
 
         status = {
             "running": current_time < end_time,
             "time": current_time,
             "vehicles": vehicles,
+            "edge_lengths": edge_lengths,
         }
 
         if not status["running"]:
