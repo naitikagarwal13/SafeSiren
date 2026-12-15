@@ -1,0 +1,196 @@
+
+import logging
+import os
+import shutil
+import threading
+from pathlib import Path
+from typing import Any
+
+import traci
+
+
+logger = logging.getLogger(__name__)
+
+
+class SimulationError(Exception):
+    """Base error for simulation operations."""
+
+
+class SimulationAlreadyRunning(SimulationError):
+    """The simulation is already running."""
+
+
+class SimulationNotRunning(SimulationError):
+    """The simulation is not running."""
+
+
+class SimulationFinished(SimulationNotRunning):
+    """The simulation has finished."""
+
+
+class SimulationManager:
+    def __init__(self, config_path: Path) -> None:
+        self._config_path = Path(config_path).resolve()
+        self._label = f"safesiren-{id(self)}"
+        self._connection: Any = None
+        self._completed_status: dict[str, Any] | None = None
+        self._lock = threading.Lock()
+
+    def start(self) -> dict[str, Any]:
+        with self._lock:
+            if self._connection is not None:
+                raise SimulationAlreadyRunning(
+                    "The simulation is already running"
+                )
+
+            if not self._config_path.is_file():
+                raise SimulationError(
+                    f"SUMO configuration not found: {self._config_path}"
+                )
+
+            sumo_binary = shutil.which("sumo") or shutil.which("sumo.exe")
+
+            if sumo_binary is None:
+                sumo_home = os.environ.get("SUMO_HOME")
+                if sumo_home:
+                    candidate = Path(sumo_home) / "bin" / "sumo.exe"
+                    if candidate.is_file():
+                        sumo_binary = str(candidate)
+
+            if sumo_binary is None:
+                raise SimulationError(
+                    "Could not locate the SUMO command-line executable"
+                )
+
+            try:
+                traci.start(
+                    [sumo_binary, "-c", str(self._config_path)],
+                    label=self._label,
+                )
+                self._connection = traci.getConnection(self._label)
+                initial_status = self._status()
+                self._completed_status = None
+                return initial_status
+
+            except Exception as error:
+                cleanup_error = None
+
+                if self._connection is not None:
+                    try:
+                        self._close_connection()
+                    except Exception as close_error:
+                        cleanup_error = close_error
+                elif traci.connection.has(self._label):
+                    try:
+                        traci.getConnection(self._label).close()
+                    except Exception as close_error:
+                        cleanup_error = close_error
+
+                detail = f"Could not start SUMO: {error}"
+                if cleanup_error is not None:
+                    detail += f"; cleanup also failed: {cleanup_error}"
+
+                raise SimulationError(detail) from error
+
+    def step(self) -> dict[str, Any]:
+        with self._lock:
+            if self._completed_status is not None:
+                raise SimulationFinished("The simulation has finished")
+
+            connection = self._require_connection()
+
+            try:
+                connection.simulationStep()
+                return self._status()
+            except Exception as error:
+                try:
+                    self._close_connection()
+                except Exception:
+                    logger.exception("Failed to close SUMO after a step error")
+
+                raise SimulationError(
+                    f"Could not advance SUMO: {error}"
+                ) from error
+
+    def status(self) -> dict[str, Any]:
+        with self._lock:
+            if self._connection is None:
+                if self._completed_status is not None:
+                    return self._completed_status
+
+                return {
+                    "running": False,
+                    "time": None,
+                    "vehicles": [],
+                }
+
+            try:
+                return self._status()
+            except Exception as error:
+                try:
+                    self._close_connection()
+                except Exception:
+                    logger.exception("Failed to close SUMO after a status error")
+
+                raise SimulationError(
+                    f"Could not read SUMO status: {error}"
+                ) from error
+
+    def close(self) -> None:
+        with self._lock:
+            self._close_connection()
+
+    def _require_connection(self) -> Any:
+        if self._connection is None:
+            raise SimulationNotRunning("The simulation is not running")
+        return self._connection
+
+    def _status(self) -> dict[str, Any]:
+        connection = self._require_connection()
+        current_time = connection.simulation.getTime()
+        end_time = connection.simulation.getEndTime()
+
+        vehicles = []
+
+        for vehicle_id in connection.vehicle.getIDList():
+            vehicles.append(
+                {
+                    "id": vehicle_id,
+                    "position": list(
+                        connection.vehicle.getPosition(vehicle_id)
+                    ),
+                    "speed": connection.vehicle.getSpeed(vehicle_id),
+                    "road_id": connection.vehicle.getRoadID(vehicle_id),
+                    "lane_id": connection.vehicle.getLaneID(vehicle_id),
+                    "lane_position": connection.vehicle.getLanePosition(
+                        vehicle_id
+                    ),
+                    "route": list(connection.vehicle.getRoute(vehicle_id)),
+                }
+            )
+
+        status = {
+            "running": current_time < end_time,
+            "time": current_time,
+            "vehicles": vehicles,
+        }
+
+        if not status["running"]:
+            self._completed_status = status
+            try:
+                self._close_connection()
+            except Exception:
+                logger.exception(
+                    "Failed to close TraCI after simulation completion"
+                )
+
+        return status
+
+    def _close_connection(self) -> None:
+        connection = self._connection
+
+        if connection is not None:
+            try:
+                connection.close()
+            finally:
+                self._connection = None
