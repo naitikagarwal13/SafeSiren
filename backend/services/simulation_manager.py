@@ -116,6 +116,66 @@ class SimulationManager:
                     f"Could not advance SUMO: {error}"
                 ) from error
 
+            
+    def apply_yielding_plan(
+        self,
+        plan: dict[str, Any],
+    ) -> dict[str, Any]:
+        """Apply yielding speed overrides through the active TraCI connection."""
+        with self._lock:
+            connection = self._connection
+
+            if connection is None:
+                return {
+                    "applied_vehicle_ids": [],
+                    "released_vehicle_ids": [],
+                }
+
+            try:
+                present_ids = set(connection.vehicle.getIDList())
+                applied_ids = []
+                released_ids = []
+
+                for vehicle_id, target_speed in plan.get(
+                    "speed_overrides", {}
+                ).items():
+                    if vehicle_id not in present_ids:
+                        continue
+
+                    if not isinstance(target_speed, (int, float)):
+                        continue
+
+                    if target_speed < 0:
+                        continue
+
+                    connection.vehicle.setSpeed(
+                        vehicle_id,
+                        float(target_speed),
+                    )
+                    applied_ids.append(vehicle_id)
+
+                for vehicle_id in plan.get(
+                    "release_vehicle_ids", []
+                ):
+                    if vehicle_id not in present_ids:
+                        continue
+
+                    # -1 releases the explicit speed override and lets
+                    # SUMO control the vehicle's speed normally again.
+                    connection.vehicle.setSpeed(vehicle_id, -1)
+                    released_ids.append(vehicle_id)
+
+                return {
+                    "applied_vehicle_ids": sorted(applied_ids),
+                    "released_vehicle_ids": sorted(released_ids),
+                }
+
+            except Exception as error:
+                raise SimulationError(
+                    f"Could not apply yielding controls: {error}"
+                ) from error
+
+
     def status(self) -> dict[str, Any]:
         with self._lock:
             if self._connection is None:

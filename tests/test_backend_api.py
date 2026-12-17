@@ -121,3 +121,43 @@ def test_failed_restart_preserves_completed_status(monkeypatch: pytest.MonkeyPat
         assert manager.status() == status
     finally:
         manager.close()
+
+
+def test_yielding_can_be_enabled_and_disabled(
+    client: TestClient,
+) -> None:
+    initial = client.get("/yielding/status")
+    assert initial.status_code == 200
+    assert initial.json()["enabled"] is False
+
+    enabled = client.post("/yielding/enable")
+    assert enabled.status_code == 200
+    assert enabled.json()["enabled"] is True
+
+    disabled = client.post("/yielding/disable")
+    assert disabled.status_code == 200
+    assert disabled.json()["enabled"] is False
+    assert disabled.json()["yielding_vehicle_ids"] == []
+
+
+def test_enabled_yielding_integrates_with_simulation(
+    client: TestClient,
+) -> None:
+    started = client.post("/simulation/start")
+    assert started.status_code == 200
+
+    enabled = client.post("/yielding/enable")
+    assert enabled.status_code == 200
+
+    for _ in range(3):
+        response = client.post("/simulation/step")
+        assert response.status_code == 200
+
+    status = client.get("/yielding/status")
+    assert status.status_code == 200
+    assert status.json()["enabled"] is True
+
+    disabled = client.post("/yielding/disable")
+    assert disabled.status_code == 200
+    assert disabled.json()["enabled"] is False
+
