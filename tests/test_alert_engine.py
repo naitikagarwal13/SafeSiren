@@ -67,3 +67,78 @@ def test_vehicle_on_unrelated_road_does_not_generate_alert():
     alerts = engine.analyse(vehicles)
 
     assert alerts == []
+
+def test_vehicles_approaching_same_next_road_generate_junction_alert():
+    engine = AlertEngine(
+        edge_lengths={
+            "west_to_junction": 192.8,
+            "north_to_junction": 192.8,
+            "junction_to_hospital": 192.8,
+        },
+        ambulance_id="ambulance",
+    )
+
+    vehicles = [
+        make_vehicle(
+            "ambulance",
+            "west_to_junction",
+            120.0,
+            ["west_to_junction", "junction_to_hospital"],
+        ),
+        make_vehicle(
+            "car_north_1",
+            "north_to_junction",
+            120.0,
+            ["north_to_junction", "junction_to_hospital"],
+        ),
+    ]
+
+    alerts = engine.analyse(vehicles)
+
+    junction_alerts = [
+        alert
+        for alert in alerts
+        if alert["type"] == "potential_junction_conflict"
+    ]
+
+    assert len(junction_alerts) == 1
+    assert junction_alerts[0]["vehicle_id"] == "car_north_1"
+    assert junction_alerts[0]["next_road_id"] == "junction_to_hospital"
+    assert junction_alerts[0]["distance"] == 72.8
+    assert junction_alerts[0]["vehicle_distance_to_junction"] == 72.8
+
+
+def test_vehicle_far_from_junction_does_not_generate_junction_alert():
+    engine = AlertEngine(
+        edge_lengths={
+            "west_to_junction": 192.8,
+            "north_to_junction": 192.8,
+            "junction_to_hospital": 192.8,
+        },
+        ambulance_id="ambulance",
+    )
+
+    vehicles = [
+        make_vehicle(
+            "ambulance",
+            "west_to_junction",
+            50.0,
+            ["west_to_junction", "junction_to_hospital"],
+        ),
+        make_vehicle(
+            "car_north_1",
+            "north_to_junction",
+            120.0,
+            ["north_to_junction", "junction_to_hospital"],
+        ),
+    ]
+
+    alerts = engine.analyse(vehicles)
+
+    junction_alerts = [
+        alert
+        for alert in alerts
+        if alert["type"] == "potential_junction_conflict"
+    ]
+
+    assert junction_alerts == []
