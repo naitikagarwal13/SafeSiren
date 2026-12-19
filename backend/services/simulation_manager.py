@@ -68,9 +68,8 @@ class SimulationManager:
                     label=self._label,
                 )
                 self._connection = traci.getConnection(self._label)
-                initial_status = self._status()
                 self._completed_status = None
-                return initial_status
+                return self._status()
 
             except Exception as error:
                 cleanup_error = None
@@ -91,6 +90,25 @@ class SimulationManager:
                     detail += f"; cleanup also failed: {cleanup_error}"
 
                 raise SimulationError(detail) from error
+
+
+    def restart(self) -> dict[str, Any]:
+        """Restart SUMO and advance once to load departing vehicles."""
+        with self._lock:
+            try:
+                self._close_connection()
+            except Exception as error:
+                raise SimulationError(
+                    f"Could not close SUMO before restarting: {error}"
+                ) from error
+
+            self._completed_status = None
+
+        # Start a fresh simulation, then advance once so vehicles
+        # scheduled to depart at time zero appear in the vehicle list.
+        self.start()
+        return self.step()
+
 
     def step(self) -> dict[str, Any]:
         with self._lock:
@@ -116,7 +134,6 @@ class SimulationManager:
                     f"Could not advance SUMO: {error}"
                 ) from error
 
-            
     def apply_yielding_plan(
         self,
         plan: dict[str, Any],
@@ -175,7 +192,6 @@ class SimulationManager:
                     f"Could not apply yielding controls: {error}"
                 ) from error
 
-
     def status(self) -> dict[str, Any]:
         with self._lock:
             if self._connection is None:
@@ -205,6 +221,7 @@ class SimulationManager:
     def close(self) -> None:
         with self._lock:
             self._close_connection()
+            self._completed_status = None
 
     def _require_connection(self) -> Any:
         if self._connection is None:
@@ -246,8 +263,7 @@ class SimulationManager:
             for edge_id in vehicle["route"]
         }
 
-        # TraCI provides lane lengths. Use the longest lane length
-        # associated with each route edge as that road's length.
+        # Use the longest lane length associated with each route edge.
         edge_lengths: dict[str, float] = {}
 
         for lane_id in connection.lane.getIDList():

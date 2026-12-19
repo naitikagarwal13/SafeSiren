@@ -223,6 +223,154 @@ function App() {
             </span>
           </div>
 
+
+          <section className="traffic-map-panel">
+            <div className="data-panel-heading">
+              <div>
+                <h2>Live traffic map</h2>
+                <span className="map-subtitle">
+                  SUMO NETWORK / FOUR-WAY JUNCTION
+                </span>
+              </div>
+              <span className={status.running ? 'map-live' : ''}>
+                {status.running ? 'SIMULATION LIVE' : 'SIMULATION PAUSED'}
+              </span>
+            </div>
+
+            <div className="traffic-map">
+              <svg
+                className="traffic-map-svg"
+                viewBox="0 0 400 400"
+                role="img"
+                aria-label="Live top-down view of the SafeSiren four-way traffic intersection"
+              >
+                <defs>
+                  <pattern
+                    id="map-grid"
+                    width="20"
+                    height="20"
+                    patternUnits="userSpaceOnUse"
+                  >
+                    <path
+                      d="M 20 0 L 0 0 0 20"
+                      fill="none"
+                      stroke="rgba(255,255,255,0.045)"
+                      strokeWidth="0.6"
+                    />
+                  </pattern>
+                </defs>
+
+                <rect width="400" height="400" fill="url(#map-grid)" />
+
+                {/* Roads: aligned with the SUMO network coordinates */}
+                <g className="map-road">
+                  <path d="M 0 200 H 400" />
+                  <path d="M 200 0 V 400" />
+                </g>
+
+                <g className="map-road-edge">
+                  <path d="M 0 192 H 400 M 0 208 H 400" />
+                  <path d="M 192 0 V 400 M 208 0 V 400" />
+                </g>
+
+                <g className="map-road-markings">
+                  <path d="M 0 200 H 176 M 224 200 H 400" />
+                  <path d="M 200 0 V 176 M 200 224 V 400" />
+                </g>
+
+                {/* Junction warning zone */}
+                <rect
+                  x="176"
+                  y="176"
+                  width="48"
+                  height="48"
+                  rx="5"
+                  className={alerts.length ? 'map-conflict active' : 'map-conflict'}
+                />
+
+                <text x="200" y="158" className="map-location-label" textAnchor="middle">
+                  CENTRAL JUNCTION
+                </text>
+
+                <text x="320" y="180" className="map-location-label" textAnchor="middle">
+                  HOSPITAL
+                </text>
+                <circle cx="365" cy="200" r="5" className="map-hospital-point" />
+
+                <text x="200" y="24" className="map-direction-label" textAnchor="middle">
+                  NORTH
+                </text>
+                <text x="200" y="386" className="map-direction-label" textAnchor="middle">
+                  SOUTH
+                </text>
+                <text x="24" y="183" className="map-direction-label">
+                  WEST
+                </text>
+
+                {status.vehicles.map((vehicle) => {
+                  const x = Math.max(8, Math.min(392, vehicle.position[0]))
+                  const y = Math.max(8, Math.min(392, 400 - vehicle.position[1]))
+                  const isAmbulance = vehicle.id.toLowerCase().includes('ambulance')
+                  const isYielding = yielding.yielding_vehicle_ids.includes(vehicle.id)
+
+                  return (
+                    <g
+                      key={vehicle.id}
+                      transform={`translate(${x} ${y})`}
+                      className="map-vehicle"
+                    >
+                      {isAmbulance && (
+                        <circle r="12" className="map-vehicle-halo" />
+                      )}
+                      <circle
+                        r={isAmbulance ? 7 : 5}
+                        className={
+                          isAmbulance
+                            ? 'map-vehicle-dot ambulance-dot'
+                            : isYielding
+                              ? 'map-vehicle-dot yielding-dot'
+                              : 'map-vehicle-dot'
+                        }
+                      />
+                      {isAmbulance && (
+                        <path
+                          d="M -3 0 H 3 M 0 -3 V 3"
+                          className="map-ambulance-cross"
+                        />
+                      )}
+                      <text
+                        x="10"
+                        y="-9"
+                        className="map-vehicle-label"
+                      >
+                        {vehicle.id}
+                      </text>
+                    </g>
+                  )
+                })}
+              </svg>
+            </div>
+
+            <div className="map-legend">
+              <span><i className="legend-dot legend-ambulance" /> Ambulance</span>
+              <span><i className="legend-dot legend-traffic" /> Traffic</span>
+              <span><i className="legend-dot legend-yielding" /> Yielding</span>
+              <span>
+                <i className={`legend-dot ${alerts.length ? 'legend-alert' : 'legend-clear'}`} />
+                {alerts.length ? `${alerts.length} active alert(s)` : 'No active alerts'}
+              </span>
+            </div>
+
+            <div className="map-footer">
+              <span>SIMULATION TIME</span>
+              <strong>{status.time === null ? '—' : `${status.time.toFixed(1)} s`}</strong>
+              <span className="map-vehicle-count">
+                {status.vehicles.length} VEHICLES ON NETWORK
+              </span>
+            </div>
+          </section>
+
+
           {error && (
             <div className="error-banner" role="alert">
               <strong>Request failed</strong>
@@ -273,6 +421,15 @@ function App() {
                 onClick={() => void runAction(() => api('/simulation/start', 'POST'))}
               >
                 {busy ? 'PROCESSING…' : 'START SIMULATION'}
+              </button>
+                            <button
+                className="action-button"
+                disabled={busy}
+                onClick={() =>
+                  void runAction(() => api('/simulation/restart', 'POST'))
+                }
+              >
+                RESTART SIMULATION ↻
               </button>
               <button
                 className="action-button"

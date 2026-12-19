@@ -1151,3 +1151,220 @@
     margin-left: 16px;
   }
 }
+
+/* Live SUMO traffic visualization */
+.traffic-map-panel {
+  min-width: 0;
+  margin: 0 0 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 18, 24, 0.78);
+}
+
+.traffic-map-panel .data-panel-heading {
+  min-height: 76px;
+}
+
+.map-subtitle {
+  display: block;
+  margin-top: 8px;
+  color: #777f8c;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+.traffic-map-panel .data-panel-heading > span {
+  flex-shrink: 0;
+}
+
+.traffic-map-panel .data-panel-heading > .map-live {
+  color: #a6dfba;
+}
+
+.traffic-map {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+.traffic-map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  background: #10141a;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.map-road {
+  fill: none;
+  stroke: #242a33;
+  stroke-width: 32;
+  stroke-linecap: butt;
+}
+
+.map-road-edge {
+  fill: none;
+  stroke: #444b56;
+  stroke-width: 0.8;
+  opacity: 0.75;
+}
+
+.map-road-markings {
+  fill: none;
+  stroke: #a6adb7;
+  stroke-width: 1;
+  stroke-dasharray: 7 7;
+  opacity: 0.42;
+}
+
+.map-conflict {
+  fill: rgba(255, 255, 255, 0.025);
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  transition: fill 180ms ease, stroke 180ms ease;
+}
+
+.map-conflict.active {
+  fill: rgba(255, 75, 75, 0.14);
+  stroke: #ff6565;
+  stroke-width: 1.6;
+  stroke-dasharray: none;
+}
+
+.map-location-label {
+  fill: #8993a1;
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+
+.map-direction-label {
+  fill: #626c7a;
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+
+.map-hospital-point {
+  fill: #d9e5f4;
+  stroke: rgba(217, 229, 244, 0.3);
+  stroke-width: 5;
+}
+
+.map-vehicle {
+  transition: transform 180ms linear;
+}
+
+.map-vehicle-dot {
+  fill: #d9dee7;
+  stroke: #10141a;
+  stroke-width: 2;
+}
+
+.map-vehicle-dot.ambulance-dot {
+  fill: #ff626b;
+  stroke: #fff0f0;
+  stroke-width: 1.5;
+}
+
+.map-vehicle-dot.yielding-dot {
+  fill: #e6c36a;
+  stroke: #fff1c5;
+}
+
+.map-vehicle-halo {
+  fill: rgba(255, 75, 75, 0.1);
+  stroke: rgba(255, 75, 75, 0.45);
+  stroke-width: 1;
+}
+
+.map-ambulance-cross {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.map-vehicle-label {
+  fill: #d7dce5;
+  font-size: 7px;
+  paint-order: stroke;
+  stroke: #10141a;
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 14px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.map-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #9ba3af;
+  font-size: 9px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.legend-ambulance { background: #ff626b; }
+.legend-traffic { background: #d9dee7; }
+.legend-yielding { background: #e6c36a; }
+.legend-alert { background: #ff626b; }
+.legend-clear { background: #a6dfba; }
+
+.map-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #7f8896;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+.map-footer strong {
+  color: #e8eaf0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.map-vehicle-count {
+  margin-left: auto;
+}
+
+@media (max-width: 520px) {
+  .traffic-map {
+    padding: 7px;
+  }
+
+  .map-legend {
+    gap: 10px 14px;
+    padding: 13px;
+  }
+
+  .map-footer {
+    padding: 13px;
+  }
+
+  .map-vehicle-count {
+    width: 100%;
+    margin-left: 0;
+  }
+}

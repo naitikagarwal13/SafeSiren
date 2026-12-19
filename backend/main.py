@@ -1,4 +1,3 @@
-
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
@@ -26,6 +25,8 @@ def create_app(
         PROJECT_ROOT / "simulation" / "safesiren.sumocfg"
     )
     yielding_service = YieldingService()
+    latest_alerts: list[dict[str, Any]] = []
+    alerts_time: float | None = None
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
@@ -58,6 +59,15 @@ def create_app(
         )
         return engine.analyse(vehicles)
 
+    def refresh_alerts(
+        status: dict[str, Any],
+    ) -> list[dict[str, Any]]:
+        nonlocal latest_alerts, alerts_time
+
+        latest_alerts = alerts_from_status(status)
+        alerts_time = status.get("time")
+        return latest_alerts
+
     @app.get("/")
     def root() -> dict[str, str]:
         return {"message": "SafeSiren API"}
@@ -69,39 +79,70 @@ def create_app(
     @app.post("/simulation/start")
     def start_simulation() -> dict[str, Any]:
         try:
-            return manager.start()
+            result = manager.start()
+            refresh_alerts(result)
+            return result
         except SimulationAlreadyRunning as error:
             raise HTTPException(
-                status_code=409, detail=str(error)
+                status_code=409,
+                detail=str(error),
             ) from error
         except SimulationError as error:
             raise HTTPException(
-                status_code=503, detail=str(error)
+                status_code=503,
+                detail=str(error),
+            ) from error
+
+    @app.post("/simulation/restart")
+    def restart_simulation() -> dict[str, Any]:
+        try:
+            result = manager.restart()
+            refresh_alerts(result)
+
+            plan = yielding_service.plan(latest_alerts)
+            manager.apply_yielding_plan(plan)
+
+            return result
+        except SimulationError as error:
+            raise HTTPException(
+                status_code=503,
+                detail=str(error),
             ) from error
 
     @app.post("/simulation/step")
     def step_simulation() -> dict[str, Any]:
         try:
-            # Apply controls based on the latest state before advancing.
-            if yielding_service.enabled:
-                current_status = manager.status()
-                alerts = alerts_from_status(current_status)
-                plan = yielding_service.plan(alerts)
+            # Advance first, then calculate alerts from the latest state.
+            result = manager.step()
+            refresh_alerts(result)
+
+            alerts_to_use = (
+                latest_alerts if yielding_service.enabled else []
+            )
+            plan = yielding_service.plan(alerts_to_use)
+
+            if (
+                plan.get("speed_overrides")
+                or plan.get("release_vehicle_ids")
+            ):
                 manager.apply_yielding_plan(plan)
 
-            return manager.step()
+            return result
 
         except SimulationFinished as error:
             raise HTTPException(
-                status_code=409, detail=str(error)
+                status_code=409,
+                detail=str(error),
             ) from error
         except SimulationNotRunning as error:
             raise HTTPException(
-                status_code=409, detail=str(error)
+                status_code=409,
+                detail=str(error),
             ) from error
         except SimulationError as error:
             raise HTTPException(
-                status_code=503, detail=str(error)
+                status_code=503,
+                detail=str(error),
             ) from error
 
     @app.get("/simulation/status")
@@ -110,7 +151,8 @@ def create_app(
             return manager.status()
         except SimulationError as error:
             raise HTTPException(
-                status_code=503, detail=str(error)
+                status_code=503,
+                detail=str(error),
             ) from error
 
     @app.get("/alerts")
@@ -119,18 +161,45 @@ def create_app(
             status = manager.status()
         except SimulationError as error:
             raise HTTPException(
-                status_code=503, detail=str(error)
+                status_code=503,
+                detail=str(error),
             ) from error
+
+        if alerts_time != status.get("time"):
+            refresh_alerts(status)
 
         return {
             "running": status["running"],
             "time": status["time"],
-            "alerts": alerts_from_status(status),
+            "alerts": latest_alerts,
         }
 
     @app.post("/yielding/enable")
     def enable_yielding() -> dict[str, Any]:
-        return yielding_service.enable()
+        yielding_service.enable()
+
+        try:
+            status = manager.status()
+            refresh_alerts(status)
+
+            plan = yielding_service.plan(latest_alerts)
+            controls = manager.apply_yielding_plan(plan)
+
+        except SimulationNotRunning:
+            controls = {
+                "applied_vehicle_ids": [],
+                "released_vehicle_ids": [],
+            }
+        except SimulationError as error:
+            raise HTTPException(
+                status_code=503,
+                detail=str(error),
+            ) from error
+
+        return {
+            **yielding_service.status(),
+            **controls,
+        }
 
     @app.post("/yielding/disable")
     def disable_yielding() -> dict[str, Any]:
@@ -141,7 +210,8 @@ def create_app(
             controls = manager.apply_yielding_plan(plan)
         except SimulationError as error:
             raise HTTPException(
-                status_code=503, detail=str(error)
+                status_code=503,
+                detail=str(error),
             ) from error
 
         return {
